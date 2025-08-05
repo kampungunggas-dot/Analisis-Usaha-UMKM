@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisis Kesehatan Bisnis Tahu UMKM</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .form-section {
+            margin: 30px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            border-left: 5px solid #3498db;
+        }
+        
+        .section-title {
+            font-size: 1.5em;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ecf0f1;
+        }
+        
+        .question-group {
+            margin-bottom: 25px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .question {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #2c3e50;
+            font-size: 1.1em;
+        }
+        
+        .options {
+            display: grid;
+            gap: 10px;
+        }
+        
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .option:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+        
+        .option input[type="radio"] {
+            margin-right: 12px;
+            transform: scale(1.2);
+        }
+        
+        .option.selected {
+            background: #e3f2fd;
+            border-color: #2196f3;
+        }
+        
+        .analyze-btn {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            color: white;
+            padding: 18px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 30px auto;
+            box-shadow: 0 5px 15px rgba(46, 204, 113, 0.3);
+        }
+        
+        .analyze-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(46, 204, 113, 0.4);
+        }
+        
+        .results {
+            margin: 30px;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: none;
+        }
+        
+        .score-display {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5em;
+            font-weight: bold;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .score-circle::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: conic-gradient(#e74c3c 0deg, #f39c12 72deg, #27ae60 144deg, #27ae60 360deg);
+            border-radius: 50%;
+        }
+        
+        .score-circle span {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .category-scores {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .category-score {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .category-name {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        .category-bar {
+            height: 10px;
+            background: #ecf0f1;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        
+        .category-fill {
+            height: 100%;
+            transition: width 1s ease;
+            border-radius: 5px;
+        }
+        
+        .recommendations {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 20px;
+        }
+        
+        .recommendations h3 {
+            color: #856404;
+            margin-bottom: 15px;
+        }
+        
+        .recommendation-item {
+            background: white;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border-left: 4px solid #f39c12;
+        }
+        
+        .priority {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .priority.high { background: #ffebee; color: #c62828; }
+        .priority.medium { background: #fff8e1; color: #ef6c00; }
+        .priority.low { background: #e8f5e8; color: #2e7d32; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🥛 Analisis Kesehatan Bisnis Tahu UMKM</h1>
+            <p>Evaluasi komprehensif untuk usaha pembuatan tahu skala kecil dan menengah</p>
+        </div>
+        
+        <form id="businessForm">
+            <div class="form-section">
+                <h2 class="section-title">📊 Aspek Keuangan</h2>
+                
+                <div class="question-group">
+                    <div class="question">1. Bagaimana kondisi arus kas (cash flow) usaha Anda dalam 3 bulan terakhir?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="cashflow" value="4">
+                            Sangat positif, selalu surplus dan bisa menabung
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="cashflow" value="3">
+                            Positif, pendapatan lebih besar dari pengeluaran
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="cashflow" value="2">
+                            Seimbang, pendapatan sama dengan pengeluaran
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="cashflow" value="1">
+                            Negatif, sering kekurangan modal kerja
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="question-group">
+                    <div class="question">2. Berapa persentase keuntungan bersih dari total penjualan?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="profit_margin" value="4">
+                            Lebih dari 20%
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="profit_margin" value="3">
+                            10-20%
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="profit_margin" value="2">
+                            5-10%
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="profit_margin" value="1">
+                            Kurang dari 5%
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="question-group">
+                    <div class="question">3. Apakah Anda memiliki pencatatan keuangan yang teratur?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="financial_record" value="4">
+                            Ya, pencatatan harian yang lengkap dan digital
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="financial_record" value="3">
+                            Ya, pencatatan mingguan yang teratur
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="financial_record" value="2">
+                            Kadang-kadang, pencatatan tidak konsisten
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="financial_record" value="1">
+                            Tidak ada pencatatan keuangan
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <h2 class="section-title">🏭 Aspek Produksi & Operasional</h2>
+                
+                <div class="question-group">
+                    <div class="question">4. Bagaimana kondisi peralatan produksi Anda?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="equipment" value="4">
+                            Modern, terawat baik, dan efisien
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="equipment" value="3">
+                            Cukup baik dan rutin dirawat
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="equipment" value="2">
+                            Masih berfungsi tapi perlu perbaikan
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="equipment" value="1">
+                            Sudah tua dan sering bermasalah
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="question-group">
+                    <div class="question">5. Seberapa stabil pasokan bahan baku (kedelai) Anda?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="supply" value="4">
+                            Sangat stabil, punya supplier tetap dan cadangan
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="supply" value="3">
+                            Stabil dengan 1-2 supplier utama
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="supply" value="2">
+                            Kadang terganggu, tergantung ketersediaan pasar
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="supply" value="1">
+                            Sering terganggu, sulit mendapat bahan baku
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="question-group">
+                    <div class="question">6. Bagaimana tingkat pemborosan/waste dalam produksi?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="waste" value="4">
+                            Sangat minimal (kurang dari 5%)
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="waste" value="3">
+                            Rendah (5-10%)
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="waste" value="2">
+                            Sedang (10-15%)
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="waste" value="1">
+                            Tinggi (lebih dari 15%)
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <h2 class="section-title">🛒 Aspek Pemasaran & Penjualan</h2>
+                
+                <div class="question-group">
+                    <div class="question">7. Berapa banyak pelanggan tetap yang Anda miliki?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="customers" value="4">
+                            Banyak (lebih dari 80% penjualan dari pelanggan tetap)
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="customers" value="3">
+                            Cukup (60-80% dari pelanggan tetap)
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="customers" value="2">
+                            Sedikit (40-60% dari pelanggan tetap)
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="customers" value="1">
+                            Sangat sedikit (kurang dari 40% pelanggan tetap)
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="question-group">
+                    <div class="question">8. Bagaimana tren penjualan dalam 6 bulan terakhir?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="sales_trend" value="4">
+                            Meningkat signifikan (lebih dari 20%)
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="sales_trend" value="3">
+                            Meningkat (10-20%)
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="sales_trend" value="2">
+                            Stabil (tidak berubah signifikan)
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="sales_trend" value="1">
+                            Menurun
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="question-group">
+                    <div class="question">9. Seberapa kuat posisi kompetitif Anda di pasar lokal?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="competition" value="4">
+                            Pemimpin pasar dengan keunggulan kualitas/harga
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="competition" value="3">
+                            Posisi kuat, dikenal baik di area sekitar
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="competition" value="2">
+                            Posisi sedang, bersaing ketat dengan kompetitor
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="competition" value="1">
+                            Posisi lemah, sulit bersaing
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <h2 class="section-title">👥 Aspek Manajemen & SDM</h2>
+                
+                <div class="question-group">
+                    <div class="question">10. Bagaimana kondisi tenaga kerja Anda?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="workforce" value="4">
+                            Terampil, loyal, dan produktif
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="workforce" value="3">
+                            Cukup terampil dan jarang turnover
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="workforce" value="2">
+                            Perlu pelatihan, kadang ada turnover
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="workforce" value="1">
+                            Kurang terampil, sering ganti pekerja
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="question-group">
+                    <div class="question">11. Apakah Anda memiliki rencana bisnis dan strategi ke depan?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="business_plan" value="4">
+                            Ya, rencana jangka pendek dan panjang yang detail
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="business_plan" value="3">
+                            Ya, rencana dasar untuk 1-2 tahun ke depan
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="business_plan" value="2">
+                            Kadang-kadang merencanakan, tidak konsisten
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="business_plan" value="1">
+                            Tidak ada perencanaan, jalan sesuai situasi
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <h2 class="section-title">🛡️ Aspek Kualitas & Keamanan</h2>
+                
+                <div class="question-group">
+                    <div class="question">12. Bagaimana konsistensi kualitas produk tahu Anda?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="quality" value="4">
+                            Sangat konsisten, jarang ada komplain
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="quality" value="3">
+                            Konsisten, sesekali ada variasi kecil
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="quality" value="2">
+                            Kadang bervariasi, ada komplain pelanggan
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="quality" value="1">
+                            Tidak konsisten, sering ada masalah kualitas
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="question-group">
+                    <div class="question">13. Apakah Anda menerapkan standar kebersihan dan keamanan pangan?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="food_safety" value="4">
+                            Ya, sangat ketat mengikuti standar HACCP/ISO
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="food_safety" value="3">
+                            Ya, menerapkan standar kebersihan yang baik
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="food_safety" value="2">
+                            Kadang-kadang, belum konsisten
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="food_safety" value="1">
+                            Belum menerapkan standar khusus
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <button type="button" class="analyze-btn" onclick="analyzeHealth()">
+                🔍 Analisis Kesehatan Bisnis
+            </button>
+        </form>
+        
+        <div id="results" class="results">
+            <div class="score-display">
+                <div id="scoreCircle" class="score-circle">
+                    <span id="totalScore">0</span>
+                </div>
+                <h2 id="healthStatus">Status Kesehatan Bisnis</h2>
+                <p id="healthDescription">Deskripsi kondisi bisnis</p>
+            </div>
+            
+            <div class="category-scores" id="categoryScores">
+                <!-- Category scores will be populated here -->
+            </div>
+            
+            <div class="recommendations" id="recommendations">
+                <h3>💡 Rekomendasi Perbaikan</h3>
+                <div id="recommendationList">
+                    <!-- Recommendations will be populated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Add click effects to options
+        document.querySelectorAll('.option').forEach(option => {
+            option.addEventListener('click', function() {
+                // Remove selected class from siblings
+                const siblings = this.parentNode.querySelectorAll('.option');
+                siblings.forEach(sibling => sibling.classList.remove('selected'));
+                
+                // Add selected class to clicked option
+                this.classList.add('selected');
+                
+                // Check the radio button
+                const radio = this.querySelector('input[type="radio"]');
+                radio.checked = true;
+            });
+        });
+        
+        function analyzeHealth() {
+            const form = document.getElementById('businessForm');
+            const formData = new FormData(form);
+            
+            // Check if all questions are answered
+            const requiredFields = ['cashflow', 'profit_margin', 'financial_record', 'equipment', 'supply', 'waste', 'customers', 'sales_trend', 'competition', 'workforce', 'business_plan', 'quality', 'food_safety'];
+            const missingFields = requiredFields.filter(field => !formData.get(field));
+            
+            if (missingFields.length > 0) {
+                alert('Mohon lengkapi semua pertanyaan sebelum melakukan analisis.');
+                return;
+            }
+            
+            // Calculate scores
+            const scores = {
+                financial: calculateCategoryScore(['cashflow', 'profit_margin', 'financial_record'], formData),
+                operational: calculateCategoryScore(['equipment', 'supply', 'waste'], formData),
+                marketing: calculateCategoryScore(['customers', 'sales_trend', 'competition'], formData),
+                management: calculateCategoryScore(['workforce', 'business_plan'], formData),
+                quality: calculateCategoryScore(['quality', 'food_safety'], formData)
+            };
+            
+            const totalScore = Math.round(Object.values(scores).reduce((a, b) => a + b, 0) / Object.keys(scores).length);
+            
+            displayResults(totalScore, scores, formData);
+        }
+        
+        function calculateCategoryScore(fields, formData) {
+            let total = 0;
+            fields.forEach(field => {
+                total += parseInt(formData.get(field));
+            });
+            return Math.round((total / (fields.length * 4)) * 100);
+        }
+        
+        function displayResults(totalScore, scores, formData) {
+            const resultsDiv = document.getElementById('results');
+            const scoreCircle = document.getElementById('scoreCircle');
+            const totalScoreElement = document.getElementById('totalScore');
+            const healthStatus = document.getElementById('healthStatus');
+            const healthDescription = document.getElementById('healthDescription');
+            
+            // Update total score
+            totalScoreElement.textContent = totalScore;
+            
+            // Update health status
+            let status, description, circleColor;
+            if (totalScore >= 80) {
+                status = '🟢 Sangat Sehat';
+                description = 'Bisnis Anda dalam kondisi sangat baik dan berkelanjutan';
+                circleColor = '#27ae60';
+            } else if (totalScore >= 60) {
+                status = '🟡 Cukup Sehat';
+                description = 'Bisnis Anda cukup baik dengan beberapa area yang perlu diperbaiki';
+                circleColor = '#f39c12';
+            } else if (totalScore >= 40) {
+                status = '🟠 Perlu Perhatian';
+                description = 'Bisnis Anda memerlukan perbaikan pada beberapa aspek penting';
+                circleColor = '#e67e22';
+            } else {
+                status = '🔴 Berisiko Tinggi';
+                description = 'Bisnis Anda memerlukan perbaikan mendesak pada banyak aspek';
+                circleColor = '#e74c3c';
+            }
+            
+            healthStatus.textContent = status;
+            healthDescription.textContent = description;
+            scoreCircle.style.background = circleColor;
+            
+            // Display category scores
+            displayCategoryScores(scores);
+            
+            // Generate recommendations
+            generateRecommendations(scores, formData);
+            
+            // Show results
+            resultsDiv.style.display = 'block';
+            resultsDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function displayCategoryScores(scores) {
+            const categoriesDiv = document.getElementById('categoryScores');
+            const categoryNames = {
+                financial: 'Keuangan',
+                operational: 'Operasional',
+                marketing: 'Pemasaran',
+                management: 'Manajemen',
+                quality: 'Kualitas'
+            };
+            
+            categoriesDiv.innerHTML = '';
+            
+            Object.entries(scores).forEach(([key, score]) => {
+                const categoryDiv = document.createElement('div');
+                categoryDiv.className = 'category-score';
+                
+                let color;
+                if (score >= 80) color = '#27ae60';
+                else if (score >= 60) color = '#f39c12';
+                else if (score >= 40) color = '#e67e22';
+                else color = '#e74c3c';
+                
+                categoryDiv.innerHTML = `
+                    <div class="category-name">${categoryNames[key]}</div>
+                    <div class="category-bar">
+                        <div class="category-fill" style="width: ${score}%; background-color: ${color};"></div>
+                    </div>
+                    <div class="category-value">${score}/100</div>
+                `;
+                
+                categoriesDiv.appendChild(categoryDiv);
+            });
+        }
+        
+        function generateRecommendations(scores, formData) {
+            const recommendationList = document.getElementById('recommendationList');
+            const recommendations = [];
+            
+            // Financial recommendations
+            if (scores.financial < 70) {
+                if (parseInt(formData.get('cashflow')) <= 2) {
+                    recommendations.push({
+                        priority: 'high',
+                        text: 'Perbaiki manajemen arus kas dengan membuat proyeksi mingguan dan mengoptimalkan waktu pembayaran dari pelanggan'
+                    });
+                }
+                if (parseInt(formData.get('profit_margin')) <= 2) {
+                    recommendations.push({
+                        priority: 'high',
+                        text: 'Evaluasi struktur biaya produksi dan pertimbangkan untuk menaikkan harga atau mencari supplier yang lebih murah'
+                    });
+                }
+                if (parseInt(formData.get('financial_record')) <= 2) {
+                    recommendations.push({
+                        priority: 'medium',
+                        text: 'Implementasikan sistem pencatatan keuangan digital yang sederhana namun lengkap'
+                    });
+                }
+            }
+            
+            // Operational recommendations
+            if (scores.operational < 70) {
+                if (parseInt(formData.get('equipment')) <= 2) {
+                    recommendations.push({
+                        priority: 'medium',
+                        text: 'Jadwalkan perawatan rutin peralatan dan pertimbangkan upgrade untuk meningkatkan efisiensi produksi'
+                    });
+                }
+                if (parseInt(formData.get('supply')) <= 2) {
+                    recommendations.push({
+                        priority: 'high',
+                        text: 'Diversifikasi supplier kedelai dan buat kontrak jangka panjang untuk stabilitas pasokan'
+                    });
+                }
+                if (parseInt(formData.get('waste')) <= 2) {
+                    recommendations.push({
+                        priority: 'medium',
+                        text: 'Analisis proses produksi untuk mengurangi pemborosan dan tingkatkan pelatihan pekerja'
+                    });
+                }
+            }
+            
+            // Marketing recommendations
+            if (scores.marketing < 70) {
+                if (parseInt(formData.get('customers')) <= 2) {
+                    recommendations.push({
+                        priority: 'high',
+                        text: 'Fokus pada membangun hubungan jangka panjang dengan pelanggan melalui kualitas konsisten dan layanan baik'
+                    });
+                }
+                if (parseInt(formData.get('sales_trend')) <= 2) {
+                    recommendations.push({
+                        priority: 'high',
+                        text: 'Evaluasi strategi pemasaran dan pertimbangkan ekspansi ke pasar baru atau produk turunan'
+                    });
+                }
+                if (parseInt(formData.get('competition')) <= 2) {
+                    recommendations.push({
+                        priority: 'medium',
+                        text: 'Analisis kompetitor dan kembangkan keunggulan unik (diferensiasi produk, harga, atau layanan)'
+                    });
+                }
+            }
+            
+            // Management recommendations
+            if (scores.management < 70) {
+                if (parseInt(formData.get('workforce')) <= 2) {
+                    recommendations.push({
+                        priority: 'medium',
+                        text: 'Investasi pada pelatihan karyawan dan ciptakan lingkungan kerja yang mendukung retensi pekerja'
+                    });
+                }
+                if (parseInt(formData.get('business_plan')) <= 2) {
+                    recommendations.push({
+                        priority: 'medium',
+                        text: 'Buat rencana bisnis sederhana dengan target jangka pendek dan strategi pencapaiannya'
+                    });
+                }
+            }
+            
+            // Quality recommendations
+            if (scores.quality < 70) {
+                if (parseInt(formData.get('quality')) <= 2) {
+                    recommendations.push({
+                        priority: 'high',
+                        text: 'Standardisasi proses produksi dan implementasikan kontrol kualitas di setiap tahap produksi'
+                    });
+                }
+                if (parseInt(formData.get('food_safety')) <= 2) {
+                    recommendations.push({
+                        priority: 'high',
+                        text: 'Terapkan standar keamanan pangan dasar dan pertimbangkan sertifikasi PIRT atau halal'
+                    });
+                }
+            }
+            
+            // Add general recommendations based on overall score
+            const totalScore = Math.round(Object.values(scores).reduce((a, b) => a + b, 0) / Object.keys(scores).length);
+            if (totalScore < 60) {
+                recommendations.push({
+                    priority: 'high',
+                    text: 'Pertimbangkan untuk bergabung dengan asosiasi pengusaha tahu atau program pembinaan UMKM untuk mendapat bimbingan'
+                });
+            }
+            
+            // Display recommendations
+            recommendationList.innerHTML = '';
+            if (recommendations.length === 0) {
+                recommendationList.innerHTML = '<div class="recommendation-item">Selamat! Bisnis Anda sudah dalam kondisi yang sangat baik. Pertahankan kinerja ini dan terus berinovasi.</div>';
+            } else {
+                recommendations.forEach(rec => {
+                    const recDiv = document.createElement('div');
+                    recDiv.className = 'recommendation-item';
+                    recDiv.innerHTML = `
+                        <div class="priority ${rec.priority}">Prioritas ${rec.priority === 'high' ? 'Tinggi' : rec.priority === 'medium' ? 'Sedang' : 'Rendah'}</div>
+                        <div>${rec.text}</div>
+                    `;
+                    recommendationList.appendChild(recDiv);
+                });
+            }
+        }
+    </script>
+</body>
+</html>
